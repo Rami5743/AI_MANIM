@@ -434,7 +434,9 @@ under the video (the hebrew-tts skill, or any recording), run
 picture is frozen and no narration — in any language — says anything for
 more than 1.5 s is cut to 1.5 s, inside scenes and across seams (the silent
 tail of one scene and head of the next are one stretch). Nothing else
-changes; the subtitles move with the cuts. It leaves the renders alone and
+changes; the subtitles move with the cuts. **One list of cuts serves every
+language**, so the versions keep the same length and the same timing (the
+user's rule): a pause in which only one language is silent is not cut. It leaves the renders alone and
 writes the trimmed scenes and the trimmed whole video beside them, so
 publish those. A speech engine reads faster than subtitles are timed (Hebrew
 at 85% of the subtitle time, English at 71%), so without this the video is
