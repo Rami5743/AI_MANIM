@@ -116,11 +116,15 @@ in the new voice, and send them in one file (below) for one listening.
 `en-US-Andrew:DragonHDLatestNeural` (Andrew, HD) — the user's choice among
 seven (Andrew, Ava, Emma, Brian; HD, HD Omni, HD V3, standard). English needs
 none of the Hebrew machinery: plain text, formulas as `<sub alias>`, the HD
-voice without fallbacks. Two things carry over: one request per sentence at
-its cue, and the dead-air trim — English is read at 71% of the subtitle time,
-so it leaves long pauses (up to 5 s) unless trimmed (manim-video,
-`scripts/trim.py`). (The HD Omni voice of Brian ran sentences into the next
-cue; check the overlap report of `scripts/synth.py`.)
+voice without fallbacks. One request per sentence at its cue carries over.
+The video keeps **the same length and timing in every language** (the
+user's rule): the English narration is laid on the same cue times, and the
+dead-air trim (manim-video, `scripts/trim.py`) is one list of cuts for all
+languages — a stretch is cut only where no language speaks. English is read
+at 71% of the subtitle time, so it keeps longer pauses where the Hebrew is
+still speaking; that is the price of one timing. (The HD Omni voice of Brian
+ran sentences into the next cue; check the overlap report of
+`scripts/synth.py`.)
 
 ## Working with the user
 
