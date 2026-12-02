@@ -17,12 +17,19 @@ class Timing:
     def __init__(self, scene_file):
         here = os.path.dirname(os.path.abspath(scene_file))
         self.here = here
-        with open(os.path.join(here, "timing.json"), encoding="utf-8") as f:
+        # TIMING_JSON: another timing for the same scene (a variant fitted to a
+        # recorded narration, variants/); the timeline stays the scene's own
+        path = os.environ.get("TIMING_JSON") or os.path.join(here, "timing.json")
+        with open(path, encoding="utf-8") as f:
             data = json.load(f)
         self.duration = data["duration"]
         self.cues = {c["n"]: _Span(c["start"], c["end"]) for c in data["cues"]}
         self.cue_data = {c["n"]: c for c in data["cues"]}
         self.pauses = [(e["label"], _Span(e["start"], e["end"])) for e in data["events"] if e["kind"] == "pause"]
+        # a variant re-timed to a recorded narration (skill recorded-narration) carries the
+        # map from the planned timeline to its own: rows of timeline.py are then
+        # stretched with it, so an animation planned for a cue keeps to that cue
+        self.warp = data.get("warp")
         self.clock = 0.0
 
     def cue(self, n):
@@ -62,6 +69,12 @@ class Timing:
         if dt > 1e-3:
             scene.wait(dt)
         elif dt < -0.05:
+            # TIMING_LAX (a variant fitted to a recorded narration, recorded-narration): the
+            # speaker is faster than the planned cues; the next step starts late
+            if os.environ.get("TIMING_LAX"):
+                import sys
+                print(f"TIMING_LAX late {-dt:.3f} at {t:.3f}", file=sys.stderr)
+                return
             raise RuntimeError(f"timeline overrun: at {self.now(scene):.3f}, asked to wait until {t:.3f}")
 
     def play(self, scene, *anims, at=None, run_time=1.0, **kw):
@@ -107,5 +120,22 @@ def resolve(rows, T):
             base = T.pause(anchor).start
         else:
             base = float(anchor)
-        out[key] = (round(base + offset, 3), rt, text)
+        if T.warp:              # offset and run_time are planned seconds: map them
+            old, new = T.warp["old"], T.warp["new"]
+            planned = isinstance(anchor, float)          # an absolute time is a planned one
+            o = (base if planned else _pl(base, new, old)) + offset
+            at, end = _pl(o, old, new), _pl(o + rt, old, new)
+            out[key] = (round(at, 3), round(max(end - at, 0.2 * rt, 1 / 60), 3), text)
+        else:
+            out[key] = (round(base + offset, 3), rt, text)
     return out
+
+
+def _pl(t, xs, ys):
+    """Piecewise linear through (xs, ys), extended with slope 1 at both ends."""
+    if t <= xs[0]:
+        return ys[0] + t - xs[0]
+    for x1, y1, x2, y2 in zip(xs, ys, xs[1:], ys[1:]):
+        if t <= x2:
+            return y1 + (t - x1) * (y2 - y1) / (x2 - x1) if x2 > x1 else y2
+    return ys[-1] + t - xs[-1]
