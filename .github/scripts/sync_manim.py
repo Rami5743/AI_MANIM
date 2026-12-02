@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keep the mirrored skills identical in Rami5743/AI_TOOLS and Rami5743/AI_MANIM:
-skills/manim-video, and skills/hebrew-tts (the spoken Hebrew narration). Each
-directory is synced on its own, as below.
+skills/manim-video, skills/hebrew-tts (the spoken Hebrew narration) and
+skills/recorded-narration (the user's own recorded narration). Each directory
+is synced on its own, as below.
 
 This file is the same in both repositories. Run it from a checkout of either
 one, on main ("here"). The other repository is "there".
@@ -33,7 +34,7 @@ consumers see an update only through the version.
 """
 import argparse, os, re, subprocess, sys, tempfile
 
-PATHS = ("skills/manim-video", "skills/hebrew-tts")
+PATHS = ("skills/manim-video", "skills/hebrew-tts", "skills/recorded-narration")
 PATH = PATHS[0]                  # the directory being synced; set by main()
 PAIR = ("Rami5743/AI_TOOLS", "Rami5743/AI_MANIM")
 BRANCH = "main"
