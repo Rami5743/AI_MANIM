@@ -191,3 +191,23 @@ narration puts in quotation marks ("הנדירות") is shown in them too.
 **6.6 A formula in a subtitle keeps its indices.** (user) $p_{1\%}(n)$ is
 `p₁%(n)` in the subtitle, the 1 and the % both in the index: Unicode
 subscript digits, and the subtitle font of `scripts/subfont.py` for the %.
+
+**6.7 The first and the last scene leave room for the presenter.** (user) The
+user may narrate on camera, and the video of them is laid over the first and
+the last scene. Plan those two scenes with its window kept free from the
+start:
+
+- **Where:** in one of the corners, whichever the scene leaves free most easily
+  (in the PNT video: top right in the first scene, bottom right in the last).
+- **First scene:** the window starts at about 50% of the frame's width and
+  shrinks to about 25% during one cue, when the animation needs the room. The
+  picture may sit lower while the window is large and slide back to its place
+  as it shrinks. Then the next scene starts where it expects to.
+- **Last scene:** a fixed window, about 30% of the width.
+- **Clear of everything:** nothing of the scene goes under the window at any
+  moment, and the window stays above the subtitle band of 6.1 (two lines). Move
+  whatever would be covered, as 6.2 says. Check by sampling frames of the
+  composite (every 0.25 s), not by eye on a few stills.
+- **Only while they speak:** the window shows from the first word to the end of
+  the last, fading in and out over a quarter second. Before and after, the
+  speaker is looking away from the camera.

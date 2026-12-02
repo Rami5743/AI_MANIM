@@ -144,6 +144,10 @@ writing any plan, and again before implementing. In short:
   mistake in the narration: that is a question for the user.
 - **Layout.** Keep the subtitle band free, nothing touches, Hebrew is
   `MarkupText` and fades in, and highlights do not distort.
+- **The presenter.** The first and the last scene keep a corner free for the
+  video of the user narrating: in the first it starts at about 50% of the
+  width and shrinks to about 25%, in the last it is a fixed 30%. Nothing goes
+  under it. It shows only from the first word to the last.
 
 ## Stage 1 — the script arrives
 
